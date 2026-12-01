@@ -1,0 +1,375 @@
+/* ==========================================================================
+   hero.css (owner: hero) — Brand Takeover hero + brand constellation + wipe.
+   Builds on base.css tokens only.
+
+   LAYERS (inside .hero, bottom to top)
+     0  .hero__glow     brand-tinted radial glow (takeover only)
+     1  .hero__collage  static 3-cover composition: mobile, no JS, reduced
+                        motion, no WebGL. Hidden on the desktop tier while
+                        the WebGL scene can run (.no-webgl brings it back)
+     1  .hero__shade    vignette for the night / takeover background
+     2  .hero__wipe     hero → wall: brand columns rise, then paper
+     3  .hero__canvas   three.js constellation (desktop tier, added by hero.js)
+                        sits above the wipe so the planes can land on paper
+     4  .hero__inner    real DOM text (name, role, pitch, CTAs, brand strip)
+     -  .hero__zone     invisible; carries data-header-theme="dark" and
+                        shrinks as the paper covers the hero, so the header
+                        flips to its light theme at the right moment
+
+   TAKEOVER (hero.js tweens these on .hero; every value is contrast-checked
+   in hero.js: small text >= 4.5:1 incl. the glow peak, the name >= 3:1
+   against the brightest pixel a plane can reach behind it)
+     --hero-bg    night → darkened brand colour
+     --hero-glow  transparent → brand colour at low alpha
+     --hero-name  bone → light brand colour
+
+   NAME  Archivo wdth 125 / wght 900, fitted to the container width by
+         hero.js (CSS gives a close no-JS fallback). It is painted at first
+         paint (LCP): with motion it starts condensed (wdth 62, visible) and
+         the intro widens it char by char. --name-squeeze drives the exit.
+   ========================================================================== */
+
+@property --hero-fit-max { syntax: '<length>'; inherits: true; initial-value: 240px; }
+@property --name-wdth { syntax: '<number>'; inherits: true; initial-value: 125; }
+
+.hero {
+  --hero-bg: var(--night);
+  --hero-glow: rgb(13 13 15 / 0);
+  --hero-name: var(--bone);
+  --hero-muted: var(--bone-muted);
+  --name-wdth: 125;
+  --name-squeeze: 0;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: var(--hero-bg);
+  color: var(--bone);
+  overflow: clip;
+}
+
+/* ---------- decorative layers ---------- */
+.hero__zone,
+.hero__glow,
+.hero__collage,
+.hero__shade,
+.hero__wipe,
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero__zone { visibility: hidden; transform-origin: 50% 0; }
+.hero__glow {
+  z-index: 0;
+  /* centred on the name; the small copy sits at <= 40% (bone) / 20% (muted)
+     of the peak, which is what hero.js checks the glow alpha against */
+  background: radial-gradient(58% 38% at 50% 57%, var(--hero-glow), rgb(13 13 15 / 0) 70%);
+}
+.hero__shade {
+  z-index: 1;
+  background:
+    radial-gradient(130% 95% at 50% 46%, rgb(0 0 0 / 0) 52%, rgb(0 0 0 / 0.5) 100%),
+    linear-gradient(180deg, rgb(0 0 0 / 0.28) 0%, rgb(0 0 0 / 0) 22%);
+}
+.hero__canvas {
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* Static composition: three covers fanned behind the right of the name,
+   faded out before the small text so it never costs contrast. */
+.hero__collage {
+  z-index: 1;
+  opacity: 0.34; /* on the group, so the covers stack instead of showing through each other */
+  -webkit-mask-image: linear-gradient(180deg, #000 0 50%, rgb(0 0 0 / 0) 68%);
+  mask-image: linear-gradient(180deg, #000 0 50%, rgb(0 0 0 / 0) 68%);
+}
+.hero__shot {
+  position: absolute;
+  width: clamp(220px, 26vw, 450px);
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.95), 0 0 0 1px rgb(242 240 235 / 0.1);
+}
+.hero__shot--a { right: 27%; top: 15%; width: clamp(180px, 20vw, 340px); transform: rotate(-7deg); }
+.hero__shot--b { right: 11%; top: 9%;  z-index: 2; transform: rotate(-1deg); }
+.hero__shot--c { right: -3%; top: 22%; width: clamp(200px, 22vw, 380px); transform: rotate(7deg); }
+
+/* ---------- content ---------- */
+.hero__inner {
+  position: relative;
+  z-index: 4;
+  container-type: inline-size;
+  width: min(100% - 2 * var(--gutter), var(--max));
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-block: calc(var(--header-h) + clamp(16px, 4svh, 48px)) clamp(22px, 4.2svh, 48px);
+}
+
+.hero__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: clamp(10px, 2.2svh, 24px);
+}
+.hero__role {
+  font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.375rem);
+  font-weight: 650;
+  font-variation-settings: "wdth" 112;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+}
+.hero__platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--hero-muted);
+}
+.hero__platforms li + li::before {
+  content: "·";
+  content: "·" / "";
+  margin-inline: 0.6em;
+}
+
+.hero__name {
+  --hero-fit-max: min(19.5vw, 30svh);
+  /* no-JS fallback; hero.js measures and sets the exact size */
+  font-size: min(var(--hero-fit-max), calc((100vw - 2 * var(--gutter)) / 6.25));
+  font-size: min(var(--hero-fit-max), calc(100cqw / 6.25));
+  font-weight: 900;
+  font-variation-settings: "wdth" calc(var(--name-wdth) - var(--name-squeeze));
+  line-height: 0.84;
+  letter-spacing: -0.04em;
+  color: var(--hero-name);
+  margin-left: -0.045em; /* optical: pull the H stem to the grid edge */
+  padding-block: 0.07em 0.03em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.hero__name .fit { display: inline-block; }
+/* chars exist only during the intro (SplitText, reverted afterwards) */
+.hero__char { font-variation-settings: "wdth" calc(var(--cw, var(--name-wdth)) - var(--name-squeeze)); }
+
+.hero__foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px 48px;
+  margin-top: clamp(18px, 3.6svh, 40px);
+}
+.hero__pitch {
+  max-width: 35ch;
+  font-size: var(--step-1);
+  line-height: 1.38;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- brand strip ---------- */
+.hero-brands {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: end;
+  gap: 14px 32px;
+  margin-top: clamp(24px, 5svh, 56px);
+}
+.hero-brands__head {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 2.7em;
+}
+.hero-brands__label,
+.hero-brands__now {
+  grid-area: 1 / 1;
+  font-size: var(--step--1);
+  line-height: 1.35;
+  transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out);
+}
+.hero-brands__label { color: var(--hero-muted); }
+.hero-brands__now {
+  /* out of flow, anchored to the bottom of the head: a long industry
+     (e.g. Rolzone's, 3 lines) grows upward into the gap above instead of
+     making the strip taller and shifting the whole hero */
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(8px);
+}
+.hero-brands__now-name {
+  font-weight: 700;
+  font-variation-settings: "wdth" 112;
+  color: var(--bone);
+}
+.hero-brands__now-ind { color: var(--hero-muted); }
+.hero.is-takeover .hero-brands__label { opacity: 0; transform: translateY(-8px); }
+.hero.is-takeover .hero-brands__now { opacity: 1; transform: none; }
+
+/* one equal column per brand, whatever the count (7 now) */
+.hero-brands__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.hero-brands__list a {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 9px;
+  min-height: 44px;
+  padding-top: 10px;
+  text-decoration: none;
+  border-radius: 4px;
+}
+.hero-brands__bar {
+  display: block;
+  height: 8px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--c1) 0 56%, var(--c2) 56% 84%, var(--c3) 84% 100%);
+  box-shadow: inset 0 0 0 1px rgb(242 240 235 / 0.14);
+  transform-origin: 0 100%;
+  transition: scale 0.35s var(--ease-out);
+}
+.hero-brands__name {
+  font-size: 0.78rem;
+  font-weight: 550;
+  line-height: 1.2;
+  color: var(--hero-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--dur-ui) ease;
+}
+.hero-brands__list a:hover .hero-brands__bar,
+.hero-brands__list a:focus-visible .hero-brands__bar,
+.hero-brands__list a.is-active .hero-brands__bar { scale: 1 2; }
+.hero-brands__list a:hover .hero-brands__name,
+.hero-brands__list a:focus-visible .hero-brands__name,
+.hero-brands__list a.is-active .hero-brands__name { color: var(--bone); }
+
+/* ---------- hero → wall wipe (desktop tier, scrubbed by hero.js) ---------- */
+.hero__wipe {
+  z-index: 2;
+  display: flex;
+  visibility: hidden;
+  overflow: hidden; /* the 1px column bleed below must not widen the page */
+}
+.hero__col {
+  position: relative; /* no z-index: every layer below stacks in .hero__wipe */
+  flex: 1 0 0;
+}
+.hero__col-brand,
+.hero__col-paper {
+  position: absolute;
+  inset: 0 -1px; /* bleed 1px into the neighbours: no hairline seams */
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+.hero__col-brand { z-index: 0; background: var(--c); }
+.hero__col-paper { z-index: 1; background: var(--paper); }
+
+/* ---------- brand band between hero and wall ----------
+   Default (no JS, reduced motion): a static 24px divider of the brand colours.
+   Mobile with motion: a short band whose stripes hero.js scrubs in.
+   Desktop tier with motion: hidden, the hero wipes into the wall itself. */
+.hero-band {
+  display: flex;
+  height: 24px;
+  background: var(--night);
+  overflow: hidden; /* the stripes' -1px seam overlap must not widen the page at 360px */
+}
+.hero-band span {
+  flex: 1 0 0;
+  margin-right: -1px;
+  background: var(--c);
+  transform-origin: 50% 0;
+}
+
+/* ---------- intro gate (motion only, with failsafe) ----------
+   The name and pitch stay painted from the first frame (LCP). Only the
+   small pieces (role, platforms, CTAs, brand strip) wait for core.js to
+   add html.is-ready (fonts loaded, max 1.5s); hero.js sets their intro
+   start states in that same task, so nothing flashes. The failsafe shows
+   everything after 3s if core never gets there. */
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.is-ready) .hero [data-intro] {
+    opacity: 0;
+    animation: hero-failsafe 0s linear 3s forwards;
+  }
+  .js:not(.is-ready) .hero {
+    --name-wdth: 62;
+    animation: hero-wdth-failsafe 0.6s var(--ease-out) 3s forwards;
+  }
+  .js:not(.is-ready) .hero__pitch { translate: 0 14px; }
+
+  .js .hero-band { height: clamp(150px, 34svh, 300px); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .js .hero:not(.no-webgl) .hero__collage { display: none; }
+  .js .hero-band { display: none; }
+  /* Desktop without WebGL: no pinned wipe (hero.js), so the static brand-colour divider returns */
+  .js .hero.no-webgl + .hero-band { display: flex; height: 24px; }
+}
+@keyframes hero-failsafe { to { opacity: 1; } }
+@keyframes hero-wdth-failsafe { to { --name-wdth: 125; } }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .hero-brands { grid-template-columns: minmax(0, 1fr); }
+  .hero-brands__head { min-height: 0; }
+}
+
+@media (max-width: 899px) {
+  .hero__foot { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  /* rows of up to 4; a shorter last row shares the full width (7 = 4 + 3) */
+  .hero-brands__list { display: flex; flex-wrap: wrap; gap: 12px 6px; }
+  .hero-brands__list > li { flex: 1 1 calc(25% - 6px); min-width: 0; }
+  .hero__name { --hero-fit-max: min(21vw, 24svh); }
+
+  /* Collage: a fanned deck in the open space above the role line */
+  .hero__collage {
+    opacity: 0.4;
+    -webkit-mask-image: linear-gradient(180deg, #000 0 22%, rgb(0 0 0 / 0) 33%);
+    mask-image: linear-gradient(180deg, #000 0 22%, rgb(0 0 0 / 0) 33%);
+  }
+  .hero__shot,
+  .hero__shot--a,
+  .hero__shot--b,
+  .hero__shot--c { width: min(54vw, 340px); right: auto; left: 50%; top: max(100px, 14svh); transform-origin: 50% 120%; }
+  .hero__shot--a { transform: translateX(-50%) rotate(-12deg) translateX(-28%); }
+  .hero__shot--b { transform: translateX(-50%) translateY(-6%); }
+  .hero__shot--c { transform: translateX(-50%) rotate(12deg) translateX(28%); }
+}
+
+@media (max-width: 480px) {
+  .hero__platforms { font-size: 0.8125rem; }
+  .hero__platforms li + li::before { margin-inline: 0.45em; }
+  .hero__pitch { font-size: 1.125rem; }
+  .hero__ctas .btn { flex: 1 1 auto; padding-inline: 18px; }
+  .hero-brands__name { white-space: normal; font-size: 0.75rem; }
+}
+
+/* ---------- reduced motion: static composition, static divider ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero__wipe { display: none; }
+}
