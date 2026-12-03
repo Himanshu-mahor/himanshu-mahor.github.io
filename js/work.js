@@ -50,7 +50,10 @@ const PROJECTS = [
   {
     slug: 'zebraa', name: 'Zebraa', industry: 'GaN chargers and cables', type: 'store',
     tags: ['WordPress', 'Elementor', 'WooCommerce'], domain: 'zebraa.teamshriji.com',
-    desc: 'An online store for GaN chargers and braided cables, with the ATOM charger range, product landing pages and a shop grid with sale prices.',
+    brief: 'Zebraa needed an online store where shoppers could compare GaN chargers and find compatible cables.',
+    contribution: 'I built the ATOM range pages and shop layouts in WordPress and WooCommerce, with product specs and a catalogue organised by charger wattage.',
+    visitUrl: 'https://zebraa.co.in/',
+    visitNote: 'The current Zebraa site has since been rebuilt. This case shows the earlier WordPress version.',
     palette: ['#b9865b', '#fac0b2', '#8fa577'],
     theme: { bg: '#FAC0B2', fg: '#2B1A10', muted: '#6B4433', display: '#2B1A10', accent: '#B9865B', onAccent: '#2B1A10' },
     full: { w: 1200, h: 2733, alt: 'Full Zebraa homepage: the GenZ hero, ATOM series cards for the 65W, 45W, 30W and 20W GaN chargers in tan, pink, grey and sage, large charger specification tiles, a braided cable banner and a dark footer.' },
@@ -63,7 +66,9 @@ const PROJECTS = [
   {
     slug: 'sukunj', name: 'Sukunj', industry: 'Designer sarees', type: 'store',
     tags: ['Shopify'], domain: 'sukunj.in',
-    desc: 'A Shopify store for designer sarees, with a hero slider, shop-by-occasion collections, product pages and a best sellers grid with filters.',
+    brief: 'Sukunj needed an online store for designer sarees that shoppers could browse by occasion and collection.',
+    contribution: 'I customised the Shopify theme, including the homepage banner slider, and laid out the occasion collections and saree product pages.',
+    visitUrl: 'https://sukunj.in/',
     palette: ['#2a3730', '#d8a240', '#6b2638'],
     theme: { bg: '#2A3730', fg: '#F7F1E6', muted: '#CFC4AE', display: '#D8A240', accent: '#D8A240', onAccent: '#1E2621' },
     full: { w: 1200, h: 5625, alt: 'Full Sukunj homepage: the saree hero, a fabric name marquee, product rows, Shop by Occasion cards, video reels, a New Arrivals banner and grid, curated occasion collections, a Hindi collection banner, the brand story, a review and FAQs.' },
@@ -76,7 +81,9 @@ const PROJECTS = [
   {
     slug: 'kaavya-store', name: 'Kaavya Store', industry: 'Incense online store', type: 'store',
     tags: ['Shopify'], domain: 'kaavyastore.com',
-    desc: 'A Shopify store for charcoal-free incense, with a bambooless dhoop stick range, collection grids with ratings and product pages.',
+    brief: 'Kaavya Store needed a retail storefront for its charcoal-free incense and bambooless dhoop ranges.',
+    contribution: 'I customised the Shopify homepage banner and laid out the collection and product pages, with room for ratings, product details and delivery information.',
+    visitUrl: 'https://kaavyastore.com/',
     palette: ['#fec657', '#d4b37e', '#9b6f50'],
     theme: { bg: '#FEC657', fg: '#2A1A0E', muted: '#5C3D1E', display: '#4A2A12', accent: '#3A2312', onAccent: '#FEC657' },
     full: { w: 1200, h: 4976, alt: 'Full Kaavya Store homepage: the charcoal-free hero, a tan Why choose Kaavya band, category cards, a product carousel, rows of dhoop stick jars on coloured backdrops, a Devanagari marquee, combo offers, a dark smoke banner, the brand story, reviews and footer.' },
@@ -89,7 +96,9 @@ const PROJECTS = [
   {
     slug: 'zred', name: 'Zred', industry: 'Audio and mobile accessories', type: 'store',
     tags: ['WordPress', 'Elementor', 'WooCommerce'], domain: 'zred.co.in',
-    desc: 'An online store for earbuds, neckbands, chargers and power banks, with category shortcuts, a shop grid with sale prices and product pages.',
+    brief: 'Zred needed an online catalogue for earbuds, neckbands, chargers and power banks.',
+    contribution: 'I built the WordPress and WooCommerce shop layouts, with category shortcuts, sale prices and product pages that bring key specifications forward.',
+    visitUrl: 'https://zred.co.in/',
     palette: ['#f50004', '#000000', '#f6e9d9'],
     theme: { bg: '#0A0A0A', fg: '#F6E9D9', muted: '#BFB3A5', display: '#F50004', accent: '#F50004', onAccent: '#000000' },
     full: { w: 1200, h: 3640, alt: 'Full Zred homepage: the earbuds hero, Shop by Category circles, a trending grid of power banks and chargers with sale prices, a dark neckband banner, data cables, a Why Zred section, customer reviews and a dark footer.' },
@@ -102,7 +111,9 @@ const PROJECTS = [
   {
     slug: 'kaavya-incense', name: 'Kaavya Incense', industry: 'Incense brand and wholesale', type: 'wholesale',
     tags: ['WordPress', 'Elementor', 'WooCommerce', 'Razorpay'], domain: 'kaavyaincense.com',
-    desc: 'An incense store for retailers and dealers, with offer packs, buy, sell and margin tables on product pages and a section for becoming a dealer.',
+    brief: 'Kaavya Incense needed a wholesale site where retailers could browse offer packs and learn how to become a dealer.',
+    contribution: 'I built the WooCommerce category and product pages, including layouts for retailer pricing and margin tables, plus a dealer section.',
+    visitUrl: 'https://kaavyaincense.com/',
     palette: ['#e86918', '#7a4831', '#efe6d7'],
     theme: { bg: '#5A3020', fg: '#FFF8EE', muted: '#E3CDB4', display: '#E86918', accent: '#E86918', onAccent: '#1E0F06' },
     full: { w: 1200, h: 3854, alt: 'Full Kaavya Incense homepage: the scheme banner, arched cards for agarbatti, dhoop sticks, cones and sambrani cups, a product carousel with tiered prices, a dark brand story band, offer banners, reviews, a Become a Kaavya Dealer section and a brown footer.' },
@@ -115,7 +126,9 @@ const PROJECTS = [
   {
     slug: 'rolzone', name: 'Rolzone', industry: 'Phones, accessories and apparel marketplace', type: 'marketplace',
     tags: ['WordPress', 'Elementor', 'WooCommerce', 'Dokan'], domain: 'rolzone.in',
-    desc: 'A multi-vendor marketplace for phones, accessories and apparel, with category icons, trending product rows and filtered category pages.',
+    brief: 'Rolzone needed a marketplace that made it easy to browse phones, accessories and apparel by category.',
+    contribution: 'I built WooCommerce storefront layouts with category navigation, filtered listings and product pages for the marketplace.',
+    visitUrl: 'https://rolzone.in/',
     palette: ['#043376', '#d18726', '#f0f5f9'],
     theme: { bg: '#043376', fg: '#FFFFFF', muted: '#C2CEE3', display: '#D18726', accent: '#D18726', onAccent: '#0D1326' },
     full: { w: 1200, h: 3539, alt: 'Full Rolzone homepage: the charger hero, navy category icons, a scrolling category strip, trending phones and chargers, dark audio promo tiles, TWS earbuds, a festive Smart Surprises banner, party speakers, product spotlight cards and a dark footer.' },
@@ -128,7 +141,9 @@ const PROJECTS = [
   {
     slug: 'speakfirst', name: 'Speakfirst', industry: 'Online spoken English classes', type: 'business',
     tags: ['WordPress', 'Elementor'], domain: 'speakfirst.in',
-    desc: 'A website for online spoken English classes, with programmes for kids and adults, course pages with call-back forms and a free demo class button.',
+    brief: 'Speakfirst needed a website where parents and adults could compare spoken English programmes and enquire about classes.',
+    contribution: 'I built the Elementor course layouts and placed call-back forms and demo-class links so visitors could enquire from the relevant page.',
+    visitUrl: 'https://speakfirst.in/',
     palette: ['#264fbf', '#253165', '#ffc600'],
     theme: { bg: '#264FBF', fg: '#FFFFFF', muted: '#D6E0FA', display: '#FFC600', accent: '#FFC600', onAccent: '#253165' },
     full: { w: 1200, h: 2706, alt: 'Full Speakfirst homepage: the hero, four program cards for kids, adults, one-to-one and public speaking, a Why choose Speakfirst panel, five steps to start, student video reviews, a blue stats bar, a FAQ grid and a white footer.' },
@@ -264,7 +279,14 @@ function template(p, next, motion) {
     <header class="case__head">
       <p class="case__kicker" data-reveal>${esc(p.industry)}</p>
       <h2 class="case__title" id="case-title" tabindex="-1" style="--fit:${titleFit(p.name)}"><span class="sr-only">${esc(p.name)}</span><span class="case__title-fx" aria-hidden="true">${esc(p.name)}</span></h2>
-      <p class="case__desc" data-reveal>${esc(p.desc)}</p>
+      <dl class="case__summary" data-reveal>
+        <div><dt>What the client needed</dt><dd>${esc(p.brief)}</dd></div>
+        <div><dt>What I did</dt><dd>${esc(p.contribution)}</dd></div>
+      </dl>
+      <div class="case__visit-row">
+        <a class="btn btn--small case__visit" href="${esc(p.visitUrl)}" target="_blank" rel="noopener">Visit live site<span class="sr-only"> (opens in a new tab)</span></a>
+        ${p.visitNote ? `<p class="case__visit-note">${esc(p.visitNote)}</p>` : ''}
+      </div>
       <dl class="case__meta" data-reveal>
         <div><dt>Platform</dt><dd><ul class="case__tags">${p.tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul></dd></div>
         <div><dt>Domain</dt><dd>${esc(p.domain)}</dd></div>

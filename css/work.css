@@ -588,11 +588,41 @@ html.has-modal { overflow: hidden; }
 }
 .case__title:focus { outline: none; }
 .case__title-fx { display: block; }
-.case__desc {
+.case__summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px clamp(20px, 3vw, 40px);
   margin-top: clamp(20px, 2.4vw, 32px);
-  max-width: 46ch;
-  font-size: var(--step-1);
-  line-height: 1.45;
+  max-width: 76ch;
+}
+.case__summary dt { font-weight: 750; }
+.case__summary dd {
+  margin: 0.35em 0 0;
+  color: var(--c-muted);
+  line-height: 1.5;
+}
+.case__visit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: clamp(18px, 2.4vw, 28px);
+}
+.btn.case__visit {
+  --btn-bg: var(--c-accent);
+  --btn-fg: var(--c-on-accent);
+}
+.btn.case__visit:hover {
+  --btn-bg: var(--c-fg);
+  --btn-fg: var(--c-bg);
+}
+.case__visit-note {
+  max-width: 44ch;
+  color: var(--c-muted);
+  font-size: var(--step--1);
+}
+@media (max-width: 600px) {
+  .case__summary { grid-template-columns: minmax(0, 1fr); }
 }
 
 .case__meta {

@@ -176,6 +176,19 @@
   letter-spacing: -0.01em;
   text-wrap: pretty;
 }
+.hero__credentials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0.9em;
+  margin-top: 14px;
+  color: var(--hero-muted);
+  font-size: var(--step--1);
+  font-weight: 550;
+}
+.hero__credentials li + li::before {
+  content: "·" / "";
+  margin-right: 0.9em;
+}
 .hero__ctas {
   display: flex;
   flex-wrap: wrap;
