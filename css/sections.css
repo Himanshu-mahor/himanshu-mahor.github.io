@@ -776,6 +776,37 @@ ul.about__tools-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14p
   line-height: 1.3;
   letter-spacing: -0.01em;
 }
+.contact-form:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid color-mix(in srgb, var(--bone) 38%, transparent);
+  border-radius: var(--radius-l);
+  background: var(--night);
+  color-scheme: dark;
+}
+.contact-form__field { display: grid; gap: 6px; min-width: 0; }
+.contact-form__field label { font-weight: 650; }
+.contact-form__field :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--bone) 48%, transparent);
+  border-radius: var(--radius-s);
+  background: var(--night);
+  color: var(--bone);
+}
+.contact-form__field textarea { resize: vertical; }
+.contact-form__submit { grid-column: 1 / -1; justify-self: start; }
+.contact-form__submit:disabled { cursor: wait; opacity: 0.75; }
+.contact-form__hint, .contact-form__status { color: var(--bone-muted); font-size: var(--step--1); }
+.contact-form__status:empty { margin-top: -16px; }
+@media (min-width: 600px) {
+  .contact-form:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-form__wide { grid-column: 1 / -1; }
+}
 .contact__actions { display: grid; gap: 22px; }
 .contact__ctas { display: grid; gap: 12px; }
 .contact__magnet { display: block; }
@@ -852,8 +883,16 @@ a.contact__detail-value:hover { text-decoration: underline; text-underline-offse
 .contact :focus-visible { outline-color: var(--bone); }
 @media (min-width: 900px) {
   .contact__row { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .contact__row:has(.contact-form:not([hidden])) {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+  .contact-form { grid-column: 2; grid-row: 1 / 3; }
+  .contact__row:has(.contact-form:not([hidden])) .contact__actions { justify-items: start; }
+  .contact__row:has(.contact-form:not([hidden])) .contact__details { justify-items: start; }
   .contact__actions { justify-items: end; }
-  .contact__ctas { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 24px); }
+  .contact__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(14px, 1.6vw, 24px); }
   /* the magnet is a slightly larger hit area around the circle */
   .contact__magnet { display: inline-block; margin: -18px; padding: 18px; }
   .contact__cta { width: clamp(150px, 13vw, 210px); aspect-ratio: 1; border-radius: 50%; will-change: transform; }

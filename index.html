@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="css/base.css?v=436cf9ef9f33">
   <link rel="stylesheet" href="css/hero.css?v=4c7998a2257f">
   <link rel="stylesheet" href="css/work.css?v=112818f7a9cf">
-  <link rel="stylesheet" href="css/sections.css?v=b30ec87efa84">
+  <link rel="stylesheet" href="css/sections.css?v=086b8b525bec">
   <script src="vendor/gsap/gsap.min.js" defer></script>
   <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
   <script src="vendor/gsap/SplitText.min.js" defer></script>
@@ -22,7 +22,7 @@
   <script src="vendor/gsap/CustomEase.min.js" defer></script>
   <script src="vendor/lenis/lenis.min.js" defer></script>
   <script src="js/core.js?v=977c29e4fa77" defer></script>
-  <script src="js/sections.js?v=fa86a8f3b73b" defer></script>
+  <script src="js/sections.js?v=abd126695002" defer></script>
   <script type="module" src="js/hero.js?v=d4e317c7bf2b"></script>
   <script type="module" src="js/work.js?v=474f25f54e9c"></script>
 </head>
@@ -586,7 +586,33 @@
       <div class="container contact__inner">
         <h2 class="contact__title" id="contact-title">Got a site to build, fix or <em>look after?</em></h2>
         <div class="contact__row">
-          <p class="contact__lead">Tell me what you&rsquo;re working on and where you&rsquo;re stuck. A rough idea is plenty to start with.</p>
+          <p class="contact__lead">Have a website project or a role in mind? Tell me a little about it.</p>
+          <form class="contact-form" aria-label="Contact Himanshu" action="https://formspree.io/f/xdezzlvw" method="post">
+            <div class="contact-form__field">
+              <label for="enquiry-name">Name</label>
+              <input id="enquiry-name" name="name" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="contact-form__field">
+              <label for="enquiry-email">Email</label>
+              <input id="enquiry-email" type="email" name="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="contact-form__field contact-form__wide">
+              <label for="enquiry-type">Enquiry Type</label>
+              <select id="enquiry-type" name="enquiry_type" required>
+                <option value="" disabled selected>Select an enquiry type</option>
+                <option>Website project</option>
+                <option>Job opportunity</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="contact-form__field contact-form__wide">
+              <label for="enquiry-message">Message</label>
+              <textarea id="enquiry-message" name="message" rows="5" maxlength="1500" required></textarea>
+            </div>
+            <button class="btn btn--accent contact-form__submit" type="submit">Send enquiry</button>
+            <p class="contact-form__hint contact-form__wide" hidden>Opens your email app with your enquiry filled in.</p>
+            <p class="contact-form__status contact-form__wide" role="status"></p>
+          </form>
           <div class="contact__actions">
             <div class="contact__ctas">
               <span class="contact__magnet"><a class="contact__cta" href="mailto:hunny23mahor@gmail.com"><span class="contact__cta-in"><span class="contact__cta-label">Email me</span><span class="contact__cta-sub">Say hello</span></span></a></span>

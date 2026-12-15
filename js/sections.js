@@ -36,6 +36,7 @@
   function init(S) {
     setupWordmark();
     setupFaq(S);
+    setupContactForm();
 
     var gsap = window.gsap;
     if (!gsap || !S.mm || !window.ScrollTrigger || !window.SplitText) return;
@@ -687,6 +688,69 @@
           open(d, gsap);
         }
       });
+    });
+  }
+
+  /* Contact form works on both motion paths. */
+  function setupContactForm() {
+    var form = $('.contact-form');
+    if (!form) return;
+
+    var endpoint = form.getAttribute('action');
+    var submit = $('.contact-form__submit', form);
+    var status = $('.contact-form__status', form);
+    var emailLink = $('.contact__cta');
+    var sendDirectly = /^https:\/\/formspree\.io\/f\/[a-z0-9]+\/?$/i.test(endpoint || '');
+    var label = sendDirectly ? 'Send enquiry' : 'Open email draft';
+    submit.textContent = label;
+    $('.contact-form__hint', form).hidden = sendDirectly;
+    form.hidden = false;
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (submit.disabled) return;
+
+      var enquiry = new FormData(form);
+      var name = enquiry.get('name').trim();
+      var message = enquiry.get('message').trim();
+      if (!name || !message) {
+        status.textContent = 'Enter your name and message.';
+        form.elements.namedItem(name ? 'message' : 'name').focus();
+        return;
+      }
+      enquiry.set('name', name);
+      enquiry.set('message', message);
+
+      if (!sendDirectly) {
+        var subject = encodeURIComponent('Portfolio enquiry: ' + enquiry.get('enquiry_type'));
+        var body = encodeURIComponent('Name: ' + name + '\r\nEmail: ' + enquiry.get('email') + '\r\n\r\n' + message);
+        status.textContent = 'If your email app opens, send the draft from there.';
+        window.location.href = emailLink.href + '?subject=' + subject + '&body=' + body;
+        return;
+      }
+
+      submit.disabled = true;
+      submit.textContent = 'Sending…';
+      status.textContent = 'Sending your enquiry.';
+      try {
+        var response = await fetch(endpoint, {
+          method: 'POST', body: enquiry, headers: { Accept: 'application/json' },
+          signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(15000) : undefined
+        });
+        if (!response.ok) {
+          status.textContent = response.status === 429
+            ? 'Please wait a minute and try again, or use the email link.'
+            : 'Couldn’t send your message. Try again or use the email link.';
+          return;
+        }
+        form.reset();
+        status.textContent = 'Message sent. Thanks for getting in touch.';
+      } catch {
+        status.textContent = 'Couldn’t confirm delivery. Try again or use the email link.';
+      } finally {
+        submit.disabled = false;
+        submit.textContent = label;
+      }
     });
   }
 
